@@ -1,12 +1,16 @@
-<div id="<%= dom_id todo_item %>">
-  <div>
-    <strong>Name:</strong>
-    <%= todo_item.name %>
-  </div>
+<div
+  id="<%= dom_id todo_item %>"
+  style="margin-bottom: 0.5em; display: flex; align-items: center; gap: 0.5em;"
+>
+  <% if todo_item.done %>
+    <%= button_to mark_as_todo_todo_item_path(todo_item) do %>
+      &check;
+    <% end %>
+  <% else %>
+    <%= button_to mark_as_done_todo_item_path(todo_item) do %>
+      &times;
+    <% end %>
+  <% end %>
 
-  <div>
-    <strong>Done:</strong>
-    <%= todo_item.done %>
-  </div>
-
+  <%= todo_item.name %>
 </div>

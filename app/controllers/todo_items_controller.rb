@@ -1,5 +1,5 @@
 class TodoItemsController < ApplicationController
-  before_action :set_todo_item, only: %i[ show edit update destroy ]
+  before_action :set_todo_item, only: %i[ show edit update destroy mark_as_done mark_as_todo ]
 
   # GET /todo_items or /todo_items.json
   def index
@@ -45,6 +45,22 @@ class TodoItemsController < ApplicationController
         format.json { render json: @todo_item.errors, status: :unprocessable_content }
       end
     end
+  end
+
+  def mark_as_done
+    sleep 5 # simulate slow network
+
+    @todo_item.update!(done: true)
+
+    render turbo_stream: turbo_stream.replace(@todo_item)
+  end
+
+  def mark_as_todo
+    sleep 5 # simulate slow network
+
+    @todo_item.update!(done: false)
+
+    render turbo_stream: turbo_stream.replace(@todo_item)
   end
 
   # DELETE /todo_items/1 or /todo_items/1.json

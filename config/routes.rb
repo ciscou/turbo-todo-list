@@ -1,5 +1,10 @@
 Rails.application.routes.draw do
-  resources :todo_items
+  resources :todo_items do
+    member do
+      post :mark_as_done
+      post :mark_as_todo
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -11,5 +16,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "todo_items#index"
 end
