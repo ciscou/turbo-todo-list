@@ -1,24 +1,9 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a PoC for this hotwired/turbo issue: [https://github.com/hotwired/turbo/issues/1550](https://github.com/hotwired/turbo/issues/1550).
 
-Things you may want to cover:
+Just `bundle install` `bin/rails db:setup`, and `bin/dev`.
 
-* Ruby version
+Point your browser to [http://localhost:3000](http://localhost:3000)
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+If you click all the buttons quickly, only the last one will be eventually redrawn, as the other HTTP requests are cancelled.
